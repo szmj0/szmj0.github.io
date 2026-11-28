@@ -269,6 +269,18 @@ video:focus { outline: none; outline-offset: 0; }
 			margin-top:-31px;
 		}
     }
+	#fp {margin:0;padding:0;width:100%;}
+	#tbPlayList {display: flex;justify-content: center;width:100%;overflow-y:auto;overflow-x:hidden;margin-bottom: 10px;}
+	.btn1 {
+		width:18%;
+		border-radius: 5px;
+		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+		padding:5px;
+		margin:5px;
+		cursor: pointer;
+		color: #0055aa;
+		background-color:#FFFFFF;
+	}
 </style>
 </head>
 <body>
@@ -367,12 +379,12 @@ video:focus { outline: none; outline-offset: 0; }
       <p><a href="/DjnNY.exe" target="_blank" noproxy>爱博电视</a></p>
     </div>
   </div>
-  <div class="Newtitle">新唐人24小时新闻直播</div>
-  <div id=videoplay style="width:100%;margin-bottom: 15px;border-radius:0 0 5px 5px;overflow: hidden;box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);">
+  <div class="Newtitle">新唐人24小时直播</div>
+  <div id=videoplay style="width:100%;border-radius:0 0 5px 5px;overflow: hidden;box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);">
     <div id=divFile	style="display:table-cell;height:1.702em;color:#a19787;font-weight:bold;font-size:1.1em;vertical-align:middle;text-align:center;">&nbsp; </div>
     <div id=videodiv style="position:relative;width:100%;" align="center">
-      <figure id=fp style="margin:0;padding:0;width:100%;" >
-        <video id=vp style="object-fit:contain;outline:none;width:100%;border-radius:0 0 5px 5px;overflow: hidden;" crossorigin playsinline webkit-playsinline controls tabindex="-1" poster="https://image1-us-east.cloudokyo.cloud/image/v3/d4/ae/ab/d4aeab70-40b2-4c54-b443-9475d0159cd5/580.webp"></video>
+      <figure id=fp  >
+        <video id=vp style="object-fit:contain;outline:none;width:100%;height:100%;border-radius:0 0 5px 5px;overflow: hidden;" crossorigin playsinline webkit-playsinline controls tabindex="-1" poster="https://image1-us-east.cloudokyo.cloud/image/v3/d4/ae/ab/d4aeab70-40b2-4c54-b443-9475d0159cd5/580.webp"></video>
       </figure>
       <div id=play_begin_middle style="position:absolute;top: 50%;left: 50%;transform: translate(-50%, -67%);z-index:1000;" onClick="play(1);">
         <svg viewBox="0 0 48 48" class=pl1>
@@ -394,17 +406,10 @@ video:focus { outline: none; outline-offset: 0; }
       </div>
     </div>
   </div>
-  <div  style="display:none;" >
-    <div id=listheight
-						style="display:inline-block;width:100%;overflow-y:auto;overflow-x:hidden;height:405px">
-      <table id=tbPlayList cellspacing=0 cellpadding=0 class=tb3 width=100%>
-      </table>
-    </div>
-  </div>
-  </td>
-  </tr>
-  </table>
-  <div align="left" style="min-height:30px;width:100%; margin:0 auto;color:#FFFFFF;background-color:#163066;border-radius:5px;box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); ">
+
+    <div id=tbPlayList ></div>
+
+  <div align="left" style="min-height:30px;width:100%; margin:0 auto;color:#FFFFFF;background-color:#163066;border-radius:5px;box-shadow: 0 2px 4px rgba(0, 0, 0, 4); ">
     <div id=textbottom style="padding:5px;font-size:18px;" align="center" class="szmjlink"><font color="#f9c374"><a href="/KeeTNXWd" style="text-decoration: none;" target="_blank"  noproxy><font color="#fbd895">留言及反馈</font></a></div>
   </div>
 </div>
@@ -641,7 +646,8 @@ function openurl(n) {
 }
 
 
-var szmjlink = document.getElementById('szmjlink'),gjlink = document.getElementById('gjlink'),text = document.getElementById('text'),gjimg = document.getElementById('gjimg'),gjname = document.getElementById('gjname');
+var szmjlink = document.getElementById('szmjlink'),gjlink = document.getElementById('gjlink'),text = document.getElementById('text'),gjimg = document.getElementById('gjimg'),gjname = document.getElementById('gjname'),listheight = document.getElementById('listheight');
+var fqm3u8 = "https://livedata.cloudokyo.cloud/hls/424e5248-02c2-47f3-9435-28877812d25c/playlist.m3u8";
 
 /*回调函数--当没找到有效节点时触发。如果存在此函数，就在找不到节点时执行此函数，否则就显示默认的提示信息。*/
 		function NotFoundSite() {
@@ -653,12 +659,15 @@ var szmjlink = document.getElementById('szmjlink'),gjlink = document.getElementB
 			szmjlink.href = 'htt' + 'ps' + '://bi' + 't.ly/D12345678';
 			szmjapp80.href = 'htt' + 'ps' + '://'+ 'j.m' + 'p/szmjapp';
 			szmjTV.href = 'htt' + 'ps' + '://'+ 'j.mp' + '/szmjtv';
+			listheight.style.display = 'none';
 		}
 		//回调函数--当找到有效节点时触发。/
+		var m3u8link = '';
 		function FoundSite(site) {
 			// site形如 http://域名 或 https://域名，尾部不带/ /
 			closeModal();
-			window.szsite = site;
+			window.szsite = m3u8link = site;
+			fqm3u8 = "fq.m3u8";
 			if (!lineContent) {QRadd = window.szsite + webname;} else {QRadd = lineContent + webname;}
 			showQRCode('szmjQR', QRadd , QRwidth);
 			//处理链接
@@ -670,7 +679,7 @@ var szmjlink = document.getElementById('szmjlink'),gjlink = document.getElementB
 					alink[j].href = window.szsite + lblinks;
 				}
 			 }
-
+			 
 			//直链跳转
 			 if (zlpd) {
 				const navEntry = performance.getEntriesByType('navigation');
@@ -686,6 +695,11 @@ var szmjlink = document.getElementById('szmjlink'),gjlink = document.getElementB
 				console.log(data);
 				}
 			});
+			fqm3u8 = window.szsite + "/c9gik.m3u8";
+			playFile3(fqm3u8);
+			for (var i = 0; i <4; i++) {
+				if (i==0) g_aPL[i] = window.szsite + "/c9gik.m3u8"; else g_aPL[i] = window.szsite + g_aPL[i] ;
+			}
 		}
 function decrypt(encoded) {
   return encoded.split(',').map(code => 
@@ -793,12 +807,13 @@ var span = document.getElementsByClassName("close")[0];
 		//关闭代理时的导航条
 		var force_btmnv = 0,sUA = navigator.userAgent,XBack = {};
 		// 修改软件的文件名和说明，每个文件一行。file 为源文件名，title 为文件说明。type 是分类，dir 是该分类所在目录。
-
-
 		var g_sDir3 = '视频';
 		// 修改视频的文件名和说明，每个文件一行。要不使用一行，可在行首加 //
 		var g_aList3 = [
-			{ file: "https://livedata.cloudokyo.cloud/hls/424e5248-02c2-47f3-9435-28877812d25c/playlist.m3u8", img:"", title: "" },
+			{ file: fqm3u8, img:"", title: "频道一" },
+			{ file: m3u8link + "/DKXAj.m3u8", img:"", title: "频道二" },
+			{ file: m3u8link + "/guEE6.m3u8", img:"", title: "频道三" },
+			{ file: m3u8link + "/pzaZu.m3u8", img:"", title: "频道四" },
 		];
 		</script>
 <script>
@@ -841,9 +856,9 @@ function scroll2(n) { window.scrollTo(0, n < 10 ? 0 : n); }
 		var playbeginmiddle = document.getElementById('play_begin_middle');
 		document.addEventListener('DOMContentLoaded', function () {
 			const video = document.getElementById('vp');
+			const fp = document.getElementById('fp');
 			const progressBar = document.getElementById('progressBar');
 			const progressContainer = document.querySelector('.progress-container');
-
 			video.addEventListener('timeupdate', updateProgressBar);
 			progressContainer.addEventListener('click', seekVideo);
 			video.addEventListener('ended', resetProgressBar);
@@ -883,7 +898,7 @@ function scroll2(n) { window.scrollTo(0, n < 10 ? 0 : n); }
 			playrestore = document.getElementById('playrestore');
 		function onSelectFile(f) { if (f !== undefined) getFile(f); }
 		function isPlaying() { return !vp.paused && !vp.ended; }
-		function vpPlay() { vp.play(); }
+		function vpPlay() {vp.play();}
 
 		function mute(d) {
 			vp.muted = !vp.muted;
@@ -915,9 +930,11 @@ function scroll2(n) { window.scrollTo(0, n < 10 ? 0 : n); }
 
 		var play_begin = document.getElementById('play_begin'),
 			play_pause = document.getElementById('play_pause'),
-			img_ntd = document.getElementById('img_ntd');
-			
+			img_ntd = document.getElementById('img_ntd'),
+			vp = document.getElementById('vp'),
+			figures = document.getElementsByTagName('figure');
 		function play(x) {
+            figures[0].style.height = vp.offsetHeight + 'px';
 			img_ntd.style.display = 'none';
 			if (x == 1) { playbeginmiddle.style.display = "none"; }
 			if (isPlaying()) { vp.pause(); play_begin.style.display = playbeginmiddle.style.display = ""; play_pause.style.display = "none"; } else
@@ -943,7 +960,7 @@ function scroll2(n) { window.scrollTo(0, n < 10 ? 0 : n); }
 
 		function needSelect(i, b) {
 			if (g_bOTG && (i < 0 ? divFile.innerHTML == "&nbsp;" : !g_aPL[i])) {
-				if (b) selectFile(g_sDir3, g_aList3[i]['file']);
+				if (b) {selectFile(g_sDir3, g_aList3[i]['file'])};
 				return true;
 			}
 			return false;
@@ -976,18 +993,27 @@ function scroll2(n) { window.scrollTo(0, n < 10 ? 0 : n); }
 				hls.startLoad();
 				hls.on(Hls.Events.MANIFEST_PARSED, function () {
 					video.play();
-
-
 				});
 				play_begin.style.display = "none"; 
 				play_pause.style.display = "";
 			}
 		}
+		function playFile3(f) {
+			m3u8Url = decodeURIComponent(f);
+			if (Hls.isSupported()) {
+				hls.stopLoad();
+				hls.detachMedia();
+				hls.destroy();
+				hls = new Hls(hls_options);
+				hls.loadSource(m3u8Url);
+				hls.attachMedia(video);
+				hls.startLoad();
+			}
+		}
 
-		function playFile(i) { playFile2(g_aPL[i]); }
-
+		function playFile(i) { playFile2(g_aPL[i]);}
+		var figures = document.getElementsByTagName('figure'); 
 		function playItem(i, j) {
-
 			if (j == 2) {
 				var jsvideo1 = document.getElementsByClassName("jsvideo1");
 				var jsvideo2 = document.getElementsByClassName("jsvideo2");
@@ -997,15 +1023,16 @@ function scroll2(n) { window.scrollTo(0, n < 10 ? 0 : n); }
 			play_begin_middle.style.display = "none";
 			play_begin.style.display = "none";
 			play_pause.style.display = "";
-			
+			img_ntd.style.display = 'none';
 			if (!needSelect(i, true)) {
 				if (g_nPI == i) {
-					if (!isPlaying()) vpPlay();
+					if (!isPlaying()) {vpPlay();}
 				} else {
 					setIndex(i);
 					playFile(i);
 				}
 			}
+			figures[0].style.height = vp.offsetHeight + 'px';
 		}
 
 		function clickMedia(i) { playItem(i); return false; }
@@ -1037,7 +1064,7 @@ function scroll2(n) { window.scrollTo(0, n < 10 ? 0 : n); }
 		}
 		var d='';
 		function initPlayer() {
-			var s = '<thead><tr><th width=30%></th><th width=70%></th><th></th></tr></thead>', n = g_aList3.length, aList = [];
+			var s = '', n = g_aList3.length, aList = [];
 			var w = isLand() ? '' : ' style="max-width:' + (window.innerWidth * 4 / 10) + 'px"';
 			var gjjs = 0;
 			for (var i = 0, j = 0; i < n; ++i) {
@@ -1051,7 +1078,7 @@ function scroll2(n) { window.scrollTo(0, n < 10 ? 0 : n); }
 					addimg = 'src="' + eval(si['img']).src + '"';
 				}
 				if (!g_bOTG) g_aPL[j] = f;
-				s += '<tr ><td></td><td><div class=btn1 style="line-height:1.2em;" onclick="playItem(' + j + ',1);">' + si['title'] + '</div></td></tr>';
+				s += '<div class=btn1 onclick="playItem(' + j + ',1);">' + si['title'] + '</div>';
 				++j;
 			}
 			tbPlayList.innerHTML += s;
@@ -1082,7 +1109,6 @@ function scroll2(n) { window.scrollTo(0, n < 10 ? 0 : n); }
 		function scrollToBottom() {
 			element.scrollIntoView(false);
 		}
-		
 	</script>
 <script type="text/javascript">
 
