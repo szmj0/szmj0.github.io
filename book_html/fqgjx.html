@@ -173,6 +173,21 @@ video:focus { outline: none; outline-offset: 0; }
 		font-weight: bold; 
 		z-index: 5;
 	}
+	#fp {margin:0;padding:0;width:100%;}
+	#tbPlayList {display:none;justify-content: center;width:100%;overflow-y:auto;overflow-x:hidden;margin-bottom: 10px;}
+	.btn1 {
+		width:18%;
+		border-radius: 5px;
+		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+		padding:5px;
+		margin:5px;
+		color: #0055aa;
+		background-color:#FFFFFF;
+	}
+	.btn1 span{
+		cursor: pointer;
+	}
+	#videoplay { margin-bottom:15px;}
     @media (max-width: 680px) {
         .block2, .block3 {
             width: 49%;
@@ -268,20 +283,16 @@ video:focus { outline: none; outline-offset: 0; }
 		.boxtooltop {
 			margin-top:-31px;
 		}
+		.btn1 {
+			 width: 100%;
+			 padding:0;
+			 margin: 2px;
+			  white-space: nowrap;      /* &#19981;&#25442;&#34892; */
+  overflow: hidden;         /* &#36229;&#20986;&#37096;&#20998;&#38544;&#34255; */
+  text-overflow: ellipsis; 
+		}
     }
-	#fp {margin:0;padding:0;width:100%;}
-	#tbPlayList {display:none;justify-content: center;width:100%;overflow-y:auto;overflow-x:hidden;margin-bottom: 10px;}
-	.btn1 {
-		width:18%;
-		border-radius: 5px;
-		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-		padding:5px;
-		margin:5px;
-		cursor: pointer;
-		color: #0055aa;
-		background-color:#FFFFFF;
-	}
-	#videoplay { margin-bottom:15px;}
+
 </style>
 </head>
 <body>
@@ -822,6 +833,7 @@ var span = document.getElementsByClassName("close")[0];
 			{ file: m3u8link + "/DKXAj.m3u8", img:"", title: "&#39057;&#36947;&#20108;" },
 			{ file: m3u8link + "/guEE6.m3u8", img:"", title: "&#39057;&#36947;&#19977;" },
 			{ file: m3u8link + "/pzaZu.m3u8", img:"", title: "&#39057;&#36947;&#22235;" },
+			{ file: m3u8link + "/ucqy#gj_1eiqjdnq7go2peYFZkFnGIlzm1d20c", img:"", title: "&#26356;&#22810;&#35270;&#39057;" },
 		];
 		</script>
 <script>
@@ -1080,7 +1092,7 @@ function scroll2(n) { window.scrollTo(0, n < 10 ? 0 : n); }
 					addimg = 'src="' + eval(si['img']).src + '"';
 				}
 				if (!g_bOTG) g_aPL[j] = f;
-				s += '<div class=btn1 onclick="playItem(' + j + ',1);">' + si['title'] + '</div>';
+				if (i <4 )s += '<div class=btn1 ><span onclick="playItem(' + j + ',1);">' + si['title'] + '</span></div>'; else s += '<div class="btn1 szmjlink"><a href="/ucqy#gj_1eiqjdnq7go2peYFZkFnGIlzm1d20c" onclick="vp.pause();" target="_blank"  style=" text-decoration: none;color:#000;" noproxy>' + si['title'] + '</a></div>';
 				++j;
 			}
 			tbPlayList.innerHTML += s;
