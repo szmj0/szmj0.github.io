@@ -728,7 +728,7 @@ function decodeHtml(str) {
 							gjwsurl.style.display = 'block';
 							websurl.innerHTML = '<font class="szmjlink"><a  href="' + szsite + '/' + match2[2] + '" target="_blank">' + v.channel.name + '</a></font>';
 							gjwsurl.innerHTML = '<a  href="' + szsite + '/channel/' + gjids[1] + '" target="_blank">&#24178;&#20928;&#19990;&#30028;&#39057;&#36947;</a>';
-							gjlink.innerHTML = '<font class="szmjlink"><a href="http://www.szzd.org/CKqkh" target="_blank">&#36864;&#20826;&#32593;</a></font>';
+							gjlink.innerHTML = '<font class="szmjlink"><a href="/CKqkh" target="_blank" noproxy>&#36864;&#20826;&#32593;</a></font>';
 							webname = '/fAZBa7j4' + '#' + gjid + '_' + match2[2];
 							QRadd = QRadd1 = szsite + webname;
 							console.log( webname);
@@ -767,8 +767,8 @@ function decodeHtml(str) {
 	showQRCode('szmjQR', QRadd , QRwidth);
 	function szmjQRimgStyle() {
 	var szmjQRimg = document.getElementById('szmjQR').querySelector('img');
-	szmjQRimg.style.width = '82%';
-	szmjQRimg.style.border = '2px solid black';
+	szmjQRimg.style.width = '100%';
+	szmjQRimg.style.border = '0px solid black';
 	szmjQRimg.style.padding = '5px';
 }
 szmjQRimgStyle();
@@ -910,7 +910,6 @@ function copyToClipboard() {
 	var match = hash.match(/#(gj_\w+)$/);
 	var result = hash.substring(0, 5);
 	if (match) QRadd = QRadd1;
-	QRadd = "https://lr2hzolbm.eluysfcfgk.shop/fAZBa7j4";
 	var result1 = QRadd.substring(0, 5);
 	if (result1 === "https") {
 		QRadd = "http:" + QRadd.substring(6);
@@ -956,7 +955,6 @@ var modal = document.getElementById("myModal");
 var span = document.getElementsByClassName("close")[0];
   modal.style.display = "none"; // &#38544;&#34255;&#27169;&#24577;&#26694;
 }
-
  
 span.onclick = function() {
   closeModal(); // &#28857;&#20987;&#20851;&#38381;&#25353;&#38062;&#20851;&#38381;&#27169;&#24577;&#26694;
@@ -1207,7 +1205,7 @@ function setSrc1() {
 				p += '<nobr><a href="javascript:playlistItem('+i+','+j+')">'+(bMP3 ? '<svg class="audio"><use xlink:href="#audio"></use></svg>' : '<svg class="video" viewBox="0 0 512 512"><use xlink:href="#video"></use></svg>')+' '+(i+1)+'. '+t+(m>1?"-"+(j+1)+(b&&j<k?": "+tt[j]:""):"")+'</a></nobr>';
 			}
 		}
-		tbody += '<div class="btn szmjlink"><a href="/ucqy#gj_1eiqjdnq7go2peYFZkFnGIlzm1d20c" onclick="vp.pause();" target="_blank"  style=" text-decoration: none;color:#000;" noproxy>&#26356;&#22810;&#35270;&#39057;</a></div>';
+		tbody += '<div class="btn szmjlink"><a href="/sjD1UIJ4" onclick="vp.pause();" target="_blank"  style=" text-decoration: none;color:#000;" noproxy>&#26356;&#22810;&#35270;&#39057;</a></div>';
 		tbList.innerHTML = tbody;
 
 		tbList.innerHTML = tbody;
