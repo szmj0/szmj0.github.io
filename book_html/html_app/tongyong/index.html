@@ -225,7 +225,7 @@ video:focus {
 		z-index: 5;
 	}
 	#fp {margin:0;padding:0;width:100%;}
-	#tbList {display:none;flex-wrap: wrap;justify-content: center;width:100%;overflow-y:auto;overflow-x:hidden;}
+	#tbList {display:flex;flex-wrap: wrap;justify-content: center;width:100%;overflow-y:auto;overflow-x:hidden;}
 	.btn {
 		width:16%;
 		border-radius: 5px;
@@ -1479,11 +1479,14 @@ pickout.to({el:'.pickout'});pickout.cb(function(){var n=optSite.selectedIndex,b=
 			if (!g_bPlyr) divGJ2.style.margin = "-5px 0";
 		}
 		if (g_nIndex != null) return;
-			var script = document.createElement("script");
-			script.type = "text/javascript";
-			script.charset = "utf-8";
-			script.src = "m3u8demo.json";
-			document.head.insertBefore(script, document.head.firstChild);
+			g_aList = [
+       		 {
+				"title":"&#28909;&#28857;&#26032;&#38395;",
+				"subtitle":["24h&#30452;&#25773;"],
+				"file":["https://livedata.cloudokyo.cloud/hls/424e5248-02c2-47f3-9435-28877812d25c/playlist.m3u8"],
+			}
+   			 ];
+		jsonpCallback(g_aList);
 		loadWeb1();
 	}
 	
@@ -1491,3 +1494,4 @@ console.log('ver:26121001');
 </script>
 </body>
 </html>
+
