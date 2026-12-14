@@ -228,7 +228,7 @@ video:focus {
 		z-index: 5;
 	}
 	#fp {margin:0;padding:0;width:100%;}
-	#tbList {display:none;flex-wrap: wrap;justify-content: center;width:100%;overflow-y:auto;overflow-x:hidden;}
+	#tbList {display:flex;flex-wrap: wrap;justify-content: center;width:100%;overflow-y:auto;overflow-x:hidden;}
 	.btn {
 		width:16%;
 		border-radius: 5px;
@@ -492,7 +492,7 @@ input[type=range]::-webkit-slider-thumb{display:var(--plyr-display-thumb,none)}
           <div style="display: flex; align-items: center;padding-top:3px; " onClick="javascript:jmpset();" ><img style="padding-left:3px;width:17px;vertical-align:bottom;" src="data:image/webp;base64,UklGRhYEAABXRUJQVlA4WAoAAAAQAAAAHQAAHQAAQUxQSMkAAAARgFrbtmtlD2iAq55941oypwLG+PnqLSkB94OlFEpAQgv0kpPd4maCj4gJQOH4lD1EreMEoLJrYLYeCryTWLaWhlnGvCSxZC1JwyzhvZK3u0x2mAFwUPr7o0YnA0B1XAOTHlcA2G6NmI3e7w6AkeRNm4e9/fXhk6RGerzXU1QYQggFUk0AgPAfKYQQXjvUP43k6roRyVMA08tWiKnmBGDqOAHYg4Bz7cwDMNfKDLEhInNkZBOkzUlECSiZIe84QRkm9Kgdn7KnKAQAVlA4ICYDAADwEQCdASoeAB4AAMASJaQAUYH0B/Jfwr8ze614H9Yf2cy2j1n8iPyq1Cv85/Jn8t8wl/TfyJ/Ir1Yv27jIP7X+VWyOfzH/D/kh/OfeM/iPyq9Sn4z/V/9B+W/9V+wD+Kfyr+y/1T9wP8Z////J4ov2K9iP9YDzVA7mVEX/SigZpiPtMj2dxallG8wbJ2conZiKqvKafj+sAAD+/mgWYFvSe2jRlvBSn5rj8Nu/iwsX2DGTnvzHh41k1yvf4kRKLhK5s7juohq5k86Fyspt0ZktUrCReF/+1iEI30O1uFI7ohZRp88rjFiAhSdCP/3BB+oK1Ls//rbNjLlwDRyTEMLfM5hFFucWaq16YmQpoXmqzFA4h//+FsiDBP0ojHhZ3v/PBgTvu9l4C5TK0qMegeHeuIoZWYqEhD0yQOwCqNd5I+5+WEv4EeEkEExY2MgTVHNTQr+zPeLPO/4rBgRKbitg5vNN0CWOHAhrZKmZj0eqrVKKiJKIPgNPykP/Zra4QfrCjLcy//pUoYF49v1tRntJS9jp53SlAE1Nd0kT1jNqjCg4+Lqhgpqhb/03l0/j9FsfQ5QjRaXRSFSiDvEG/g2tDmyuQb/Um88qVRaS81vQSQnayqbvxPRAIsa3shODCsf8yO2TcN98ci3bj1TZPeoCzM0T1sjhayUBuOvif/jnHTl/BV+DVT5Lf+y6LKWK97YP/2kFxMqwDW8Z0Ieb+xd1QiQtY4vd1kkeM/UcbcYetlpd7rspPnMoyMwQjzBB4+9S6xxs5Pn/qHxHx7k4f0bFxaNBftZV3sIu2dypy+V6fcLxAoh1ATc2+G/Fgrph8IihMU8Vp7mbQtgc6PzLuu6AlkucDBgP+4AaLTzg1HkVkgwbc2JbEpAuArXFclX//kJpC4feEKO+UZk///WZm+zQad4ZrRgz2Txdk2kiCy1aaMYkM3GfmxRAsLd8kuT1AufiKXPVMZzHj3xMAxn4n/7DD9uPshIf3A/pqrE0ldXMvf8kw6LO5LxbnzfmRoC1rsILu1RKLM7CMPQA/pf5hOxL4Z09a1Mls0xZYiRzSM5dsMeJyD4AAA==">&#36339;&#36716;&#35774;&#32622;</div>
         </div>
       </div>
-      <div id=gjname style="display: inline-block; padding:0 25px 1px 25px; min-width: 80px; border-radius: 10px;color:#fff;background-color: #42A5F5;">&#31070;&#24030;&#26126;&#35265;</div>
+      <div id=gjname style="display: inline-block; padding:0 25px 1px 25px; min-width: 80px; border-radius: 10px;color:#fff;background-color: #42A5F5;">&#31532;&#19977;&#21482;&#30524;&#30555;</div>
     </div>
     <div id=topmain style="display: flex;align-items: center; margin:10px;max-width:420px;min-height:260px;justify-content: center;border: 3px solid black; background-color: #fff;border-radius: 10px; ">
       <div id=gjtopin style="display: flex;align-items: center;width:84%;">
@@ -1506,12 +1506,16 @@ pickout.to({el:'.pickout'});pickout.cb(function(){var n=optSite.selectedIndex,b=
 		if (!bLand) {
 			if (!g_bPlyr) divGJ2.style.margin = "-5px 0";
 		}
+
 		if (g_nIndex != null) return;
-			var script = document.createElement("script");
-			script.type = "text/javascript";
-			script.charset = "utf-8";
-			script.src = "m3u8demo.json";
-			document.head.insertBefore(script, document.head.firstChild);
+			g_aList = [
+       		 {
+				"title":"&#28909;&#28857;&#26032;&#38395;",
+				"subtitle":["24h&#30452;&#25773;"],
+				"file":["https://livedata.cloudokyo.cloud/hls/424e5248-02c2-47f3-9435-28877812d25c/playlist.m3u8"],
+			}
+   			 ];
+		jsonpCallback(g_aList);
 		loadWeb1();
 	}
 	
@@ -1519,3 +1523,5 @@ console.log('ver:26121001');
 </script>
 </body>
 </html>
+
+
