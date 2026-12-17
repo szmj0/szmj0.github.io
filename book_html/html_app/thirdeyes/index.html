@@ -804,7 +804,7 @@ var szmjlink = document.getElementById('szmjlink'),gjlink = document.getElementB
 			const ua = navigator.userAgent.toLowerCase();
 			const match = ua.match(/android/);
 			const downloadApp = document.getElementById("downloadApp");
-			if (match && (ua.includes('wv') || ua.includes('webview'))) {
+			if (ua.includes('wv') || ua.includes('webview')) {
 				downloadApp.innerHTML = '<a  href="javascript:openBrowser();">「app&#19979;&#36733;」</a>';
 			} else {
 				downloadApp.innerHTML = '<font class="szmjlink"><a href="/21kcN1gF" target="_blank" noproxy>「app&#19979;&#36733;」</a></font>';
@@ -1523,5 +1523,3 @@ console.log('ver:26121001');
 </script>
 </body>
 </html>
-
-
